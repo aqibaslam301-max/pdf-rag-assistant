@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF RAG Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>PDF RAG Assistant</h1>
+    <p class="sub">Upload a PDF or text file, then ask questions about it.
+      Answers cite the exact page they came from.</p>
+
+    <section>
+      <h2>1. Upload a document</h2>
+      <input type="file" id="file" accept=".pdf,.txt,.md" />
+      <button id="uploadBtn">Upload</button>
+      <p id="uploadStatus" class="status"></p>
+      <ul id="docList"></ul>
+    </section>
+
+    <section>
+      <h2>2. Ask a question</h2>
+      <input type="text" id="question"
+             placeholder="e.g. How many annual leave days do employees get?" />
+      <button id="askBtn">Ask</button>
+      <p id="askStatus" class="status"></p>
+      <div id="answerBox" class="answer" hidden>
+        <h3>Answer <span id="answerSource" class="badge"></span></h3>
+        <p id="answer"></p>
+        <h3>Sources</h3>
+        <ul id="sources"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
